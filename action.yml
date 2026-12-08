@@ -1,0 +1,45 @@
+name: Deploy to Coolify
+description: Deploy applications and services on Coolify with a short-lived token from GitHub OIDC (trusted publishing). No stored API token needed.
+author: coollabsio
+branding:
+  icon: upload-cloud
+  color: purple
+
+inputs:
+  url:
+    description: URL of the Coolify instance, for example https://coolify.example.com.
+    required: true
+  uuid:
+    description: UUID(s) of the resources to deploy, comma separated. Set uuid or tag.
+    required: false
+  tag:
+    description: Tag name(s) of the resources to deploy, comma separated. Set uuid or tag.
+    required: false
+  force:
+    description: Rebuild without the build cache.
+    required: false
+    default: 'false'
+  audience:
+    description: Audience of the GitHub OIDC ID token. Must match the audience of the trusted publisher. Default is the url input without trailing slashes.
+    required: false
+  wait:
+    description: Wait until every deployment finishes, and fail the step if one fails.
+    required: false
+    default: 'false'
+  wait-timeout:
+    description: Seconds to wait for the deployments when wait is true.
+    required: false
+    default: '600'
+  token:
+    description: A classic Coolify API token. When set, the action skips OIDC. Use it to migrate from stored tokens.
+    required: false
+
+outputs:
+  deployments:
+    description: JSON list of the deployments that Coolify started (resource_uuid, deployment_uuid or activity_id, message).
+  token:
+    description: The short-lived Coolify API token (masked in logs). Use it in later steps of the same job.
+
+runs:
+  using: node24
+  main: dist/index.js
