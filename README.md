@@ -33,7 +33,7 @@ Create a trusted publisher in Coolify, in `Security` > `API Tokens` > `Trusted p
 | --- | --- |
 | Provider | `GitHub Actions` |
 | Audience | The URL of your Coolify instance, for example `https://coolify.example.com`. It must match the `audience` input, which defaults to the `url` input without a trailing slash. |
-| Subject | The workflow runs that can deploy. For a branch: `repo:OWNER/REPO:ref:refs/heads/main`. For a GitHub environment: `repo:OWNER/REPO:environment:production`. |
+| Subject | The workflow runs that can deploy. For a branch: `repo:OWNER@OWNER_ID/REPO@REPO_ID:ref:refs/heads/main`. For a GitHub environment: `repo:OWNER@OWNER_ID/REPO@REPO_ID:environment:production`. Repositories created before 2026-07-15 that did not opt in to immutable subjects use `repo:OWNER/REPO:...`. When no subject matches, the Coolify `Audit Log` shows the verified subject of the token. |
 | Extra claims | `repository_id=<id>`. Get the ID with `gh api repos/OWNER/REPO --jq .id`. A repository ID does not change when someone deletes the repository and creates a new one with the same name, so this claim stops a takeover of a deleted name. |
 | Permissions | `deploy`. Add `read` if you use `wait: true`, because the status endpoints need it. |
 | Access | Limit the token to the applications and services that this repository deploys. |
@@ -65,7 +65,7 @@ jobs:
           uuid: abc123
 ```
 
-Trusted publisher subject: `repo:OWNER/REPO:ref:refs/heads/main`.
+Trusted publisher subject: `repo:OWNER@OWNER_ID/REPO@REPO_ID:ref:refs/heads/main`.
 
 ### Deploy through an environment with required reviewers
 
@@ -86,7 +86,7 @@ jobs:
           tag: production
 ```
 
-Trusted publisher subject: `repo:OWNER/REPO:environment:production`. When a job uses an environment, the `sub` claim names the environment instead of the branch.
+Trusted publisher subject: `repo:OWNER@OWNER_ID/REPO@REPO_ID:environment:production`. When a job uses an environment, the `sub` claim names the environment instead of the branch.
 
 ### Wait for the result
 
